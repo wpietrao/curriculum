@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Davi Pietro | Desenvolvedor Web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="hero">
+            <h1>DAVI PIETRO</h1>
+            <p class="role">DESENVOLVEDOR WEB</p>
+            <p class="bio">Sou apenas alguém que quer tentar desenvolver uma solução para mim e para alguém.</p>
+        </header>
+
+        <section class="tech-row">
+            <div class="tech-box">
+                <div class="tech-header">
+                    <h2 class="label" id="tech-title">Tecnologias de uso</h2>
+                    <button class="toggle" id="tech-toggle" aria-label="Ver tecnologias de interesse futuro">&rarr;</button>
+                </div>
+                <ul class="techs" id="techs-atuais">
+                    <li><img src="assets/HTML5.svg" alt="HTML5"></li>
+                    <li><img src="assets/CSS3.svg" alt="CSS3"></li>
+                    <li><img src="assets/JavaScript.svg" alt="JavaScript"></li>
+                    <li><img src="assets/Git.svg" alt="Git"></li>
+                    <li><img src="assets/Figma.svg" alt="Figma"></li>
+                </ul>
+                <ul class="techs" id="techs-futuras" hidden>
+                    <li><img src="assets/TypeScript.svg" alt="TypeScript"></li>
+                    <li><img src="assets/React.svg" alt="React"></li>
+                    <!-- <li><img src="assets/Next.js.svg" alt="Next.js" class="white-icon"></li> -->
+                </ul>
+            </div>
+            <div class="actions">
+                <a href="https://github.com/wpietrao" target="_blank" rel="noopener" aria-label="GitHub">
+                    <img src="assets/GitHub.svg" alt="GitHub" class="github">
+                </a>
+                <a href="mailto:davipietro460@gmail.com" class="btn">Contato</a>
+            </div>
+        </section>
+
+        <section class="works">
+            <h2 class="section-title right">TRABALHOS DESENVOLVIDOS</h2>
+            <div class="grid">
+                <article class="card">
+                    <div class="thumb"></div>
+                    <h3>Nome empresa</h3>
+                    <p>Descrição empresa. Descrição empresa. Descrição empresa. Descrição empresa.</p>
+                </article>
+                <article class="card">
+                    <div class="thumb"></div>
+                    <h3>Nome empresa</h3>
+                    <p>Descrição empresa. Descrição empresa. Descrição empresa. Descrição empresa.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="interests">
+            <h2 class="section-title">INTERESSES FUTUROS</h2>
+            <p>Hoje os principais interesses que possuo é, conseguir desenvolver projetos de soluções que me ajudam no cotidiano, e a partir deles poder aprimorar meu conhecimento na área. Profissionalmente, tenho visão ampla em poder desenvolver soluções à empresas que estão em desvantagens no mercado, e poder oferecer soluções digitais que possam realmente facilitar seus trabalhos, dessa forma, obtendo maiores conversões.</p>
+        </section>
+
+        <footer class="footer">
+            <span>Davi Pietro | Desenvolvedor Web</span>
+            <a href="mailto:davipietro460@gmail.com">davipietro460@gmail.com</a>
+        </footer>
+    </main>
+
+    <script>
+        const toggle = document.getElementById("tech-toggle");
+        const title = document.getElementById("tech-title");
+        const atuais = document.getElementById("techs-atuais");
+        const futuras = document.getElementById("techs-futuras");
+
+        toggle.addEventListener("click", () => {
+            const mostrandoFuturas = atuais.hidden;
+
+            atuais.hidden = !mostrandoFuturas;
+            futuras.hidden = mostrandoFuturas;
+
+            if (mostrandoFuturas) {
+                title.textContent = "Tecnologias de uso";
+                toggle.innerHTML = "&rarr;";
+                toggle.setAttribute("aria-label", "Ver tecnologias de aprendizado futuro");
+            } else {
+                title.textContent = "Tecnologias de aprendizado futuro";
+                toggle.innerHTML = "&larr;";
+                toggle.setAttribute("aria-label", "Voltar para tecnologias de uso");
+            }
+        });
+    </script>
+</body>
+</html>
